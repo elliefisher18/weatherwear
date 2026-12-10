@@ -1,0 +1,363 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A weather-based outfit planner designed for college students.">
+    <meta name="author" content="Ellie Fisher">
+
+    <title>WeatherWear | Outfit Recommendations</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!--
+    AI Use Disclosure:
+    Tool: ChatGPT
+    Purpose: Assisted with some HTML, CSS, Bootstrap components, weather widget, wording on my website.
+    Human Role: HTML, CSS, Boostrap componets, I selected the target audience, color scheme,features, navigation, and layout of my website. 
+    -->
+
+    <!-- LOAD BOOTSTRAP CSS - DO NOT DELETE -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-md navbar-dark" id="mainNav">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+    <img src="images/logo.png" alt="" class="navbar-logo">
+    WeatherWear
+</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" aria-current="page">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle"
+                            id="exploreDropdown"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Explore
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item active" href="outfits.html" aria-current="page">Outfit Recommendations</a></li>
+                            <li><a class="dropdown-item" href="closet.html">Weather Closet</a></li>
+                            <li><a class="dropdown-item" href="planner.html">Weekly Planner</a></li>
+                            <li><a class="dropdown-item" href="travel.html">Packing Planner</a></li>        
+
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+          
+<!-- Live Weather Banner -->
+<div class="weather-banner">
+    <div class="container">
+
+        <!-- Weather widget provided by WeatherWidget.io -->
+        <a class="weatherwidget-io"
+            href="https://forecast7.com/en/38d45n78d87/harrisonburg/?unit=us"
+            data-label_1="HARRISONBURG"
+            data-label_2="WEATHER"
+            data-font="Times New Roman"
+            data-theme="original"
+            data-basecolor="#8EADC5"
+            data-accent="#D9EAF6"
+            data-textcolor="#203B59"
+            data-highcolor="#B83E46"
+            data-lowcolor="#0D233D">
+            HARRISONBURG WEATHER
+        </a>
+
+        <script>
+        !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+        </script>
+
+    </div>
+</div>
+<!-- Page Introduction -->
+<section class="page-intro">
+    <div class="container text-center">
+        <p class="eyebrow">DRESS FOR THE WEATHER</p>
+        <h1>Outfit Recommendations</h1>
+        <p>Select a temperature range to find outfit inspiration.</p>
+    </div>
+</section>
+
+<!-- Outfit Recommendations -->
+<section class="outfit-section">
+    <div class="container text-center">
+
+        <ul class="nav nav-pills justify-content-center flex-wrap"
+            id="temperatureTabs">
+
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="pill"
+                    data-bs-target="#freezing" type="button">
+                    Freezing
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill"
+                    data-bs-target="#cold" type="button">
+                    Cold
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill"
+                    data-bs-target="#mild" type="button">
+                    Mild
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill"
+                    data-bs-target="#warm" type="button">
+                    Warm
+                </button>
+            </li>
+
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill"
+                    data-bs-target="#hot" type="button">
+                    Hot
+                </button>
+            </li>
+
+        </ul>
+        <div class="tab-content" id="temperatureContent">
+
+    <!-- Freezing Weather -->
+<div class="tab-pane fade show active" id="freezing">
+    <h2>Freezing Weather</h2>
+    <p>Below 32°F</p>
+    <p>Bundle up for freezing walks across campus.</p>
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-4">
+            <img src="images/freezing-1.jpg"
+                 class="outfit-photo"
+                 alt="Freezing weather outfit inspiration">
+        </div>
+
+        <div class="col-md-4">
+            <img src="images/freezing-2.jpg"
+                 class="outfit-photo"
+                 alt="Alternative freezing weather outfit">
+        </div>
+
+        <div class="col-md-4">
+            <div class="outfit-tips">
+                <h3>What to Wear</h3>
+                <ul>
+                    <li>Thermal base layer</li>
+                    <li>Heavy winter coat</li>
+                    <li>Thick pants</li>
+                    <li>Insulated boots</li>
+                    <li>Gloves, scarf, and hat</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+   <!-- Cold Weather -->
+<div class="tab-pane fade" id="cold">
+    <h3>Cold Weather</h3>
+    <p>32–49°F</p>
+    <p>Stay warm and comfortable throughout your day.</p>
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-4">
+            <img src="images/cold-1.jpg"
+                 class="outfit-photo"
+                 alt="Cold weather outfit inspiration">
+        </div>
+
+        <div class="col-md-4">
+            <img src="images/cold-2.jpg"
+                 class="outfit-photo"
+                 alt="Alternative cold weather outfit">
+        </div>
+
+        <div class="col-md-4">
+            <div class="outfit-tips">
+                <h4>What to Wear</h4>
+                <ul>
+                    <li>Sweater or sweatshirt</li>
+                    <li>Warm jacket</li>
+                    <li>Jeans or thick trousers</li>
+                    <li>Boots or sneakers</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <!-- Mild Weather -->
+<div class="tab-pane fade" id="mild">
+    <h3>Mild Weather</h3>
+    <p>50–64°F</p>
+    <p>Light layers are perfect for changing temperatures.</p>
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-4">
+            <img src="images/mild-1.jpg"
+                 class="outfit-photo"
+                 alt="Mild weather outfit inspiration">
+        </div>
+
+        <div class="col-md-4">
+            <img src="images/mild-2.jpg"
+                 class="outfit-photo"
+                 alt="Alternative mild weather outfit">
+        </div>
+
+        <div class="col-md-4">
+            <div class="outfit-tips">
+                <h4>What to Wear</h4>
+                <ul>
+                    <li>Long sleeve shirt</li>
+                    <li>Light jacket or cardigan</li>
+                    <li>Jeans or trousers</li>
+                    <li>Comfortable sneakers</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    <!-- Warm Weather -->
+<div class="tab-pane fade" id="warm">
+    <h3>Warm Weather</h3>
+    <p>65–79°F</p>
+    <p>Keep it light and comfortable for sunny campus days.</p>
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-4">
+            <img src="images/warm-1.jpg"
+                 class="outfit-photo"
+                 alt="Warm weather outfit inspiration">
+        </div>
+
+        <div class="col-md-4">
+            <img src="images/warm-2.jpg"
+                 class="outfit-photo"
+                 alt="Alternative warm weather outfit">
+        </div>
+
+        <div class="col-md-4">
+            <div class="outfit-tips">
+                <h4>What to Wear</h4>
+                <ul>
+                    <li>T-shirt or lightweight top</li>
+                    <li>Lightweight pants or shorts</li>
+                    <li>Comfortable sneakers</li>
+                    <li>Sunglasses</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+   <!-- Hot Weather -->
+<div class="tab-pane fade" id="hot">
+    <h3>Hot Weather</h3>
+    <p>80°F and above</p>
+    <p>Choose breathable clothing to stay cool.</p>
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-md-4">
+            <img src="images/hot-1.jpg"
+                 class="outfit-photo"
+                 alt="Hot weather outfit inspiration">
+        </div>
+
+        <div class="col-md-4">
+            <img src="images/hot-2.jpg"
+                 class="outfit-photo"
+                 alt="Alternative hot weather outfit">
+        </div>
+
+        <div class="col-md-4">
+            <div class="outfit-tips">
+                <h4>What to Wear</h4>
+                <ul>
+                    <li>Breathable T-shirt or tank top</li>
+                    <li>Shorts or linen pants</li>
+                    <li>Sandals or lightweight sneakers</li>
+                    <li>Sunglasses and a hat</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+    </div>
+</section>
+</main>
+
+
+
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <h2>WeatherWear</h2>
+            <p>Your weather. Your wardrobe. Your day.</p>
+            <p>&copy; 2026 Ellie Fisher</p>
+            <p>
+                Weather forecast provided by
+            <a href="https://weatherwidget.io/" target="_blank" rel="noopener">
+            WeatherWidget.io
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOAD BOOTSTRAP JAVASCRIPT - DO NOT DELETE -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

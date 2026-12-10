@@ -1,0 +1,566 @@
+
+/* WEATHERWEAR CUSTOM CSS */
+
+/* General Styles */
+
+:root {
+    --navy: #203b59;
+    --dusty-blue: #719dbd;
+    --light-blue: #c5ddee;
+    --ice-blue: #edf5fa;
+    --white: #ffffff;
+    --text-color: #40586e;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-color);
+    background-color: var(--white);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+/* Navigation */
+
+.navbar {
+    background-color: var(--navy);
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar .nav-link {
+    color: white;
+    margin-left: 15px;
+}
+
+.navbar .nav-link:hover {
+    color: var(--light-blue);
+}
+
+.dropdown-menu {
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-item {
+    padding: 10px 15px;
+    color: var(--navy);
+}
+
+.dropdown-item:hover {
+    background-color: var(--ice-blue);
+    color: var(--navy);
+}
+
+/* Live Weather Banner */
+
+.weather-banner {
+    background-color: var(--light-blue);
+    padding: 25px 0;
+}
+
+.weather-banner h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.weather-banner p {
+    margin-bottom: 8px;
+}
+
+.weather-temperature {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.weather-icon {
+    font-size: 48px;
+}
+
+.location-form {
+    max-width: 500px;
+    margin-top: 15px;
+}
+
+#changeLocation {
+    color: var(--navy);
+    padding-left: 0;
+}
+
+#cityResults {
+    max-width: 500px;
+    margin-top: 10px;
+}
+
+/* Buttons */
+
+.btn-weather {
+    background-color: var(--navy);
+    color: white;
+    border: 1px solid var(--navy);
+    padding: 12px 24px;
+    border-radius: 5px;
+}
+
+.btn-weather:hover,
+.btn-weather:focus {
+    background-color: #345b7e;
+    color: white;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+    background-color: var(--ice-blue);
+    padding: 55px 20px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    margin-bottom: 0;
+}
+
+.small-heading {
+    color: #486e8e;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Slideshow */
+
+.slide-image {
+    height: 480px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Replace these images with your own photos */
+
+.cold-slide {
+    background-color: #57758e;
+    background-image:
+        linear-gradient(transparent, rgba(0, 0, 0, 0.55)),
+        url("images/cold-weather.jpg");
+}
+
+.rainy-slide {
+    background-color: #425b73;
+    background-image:
+        linear-gradient(transparent, rgba(0, 0, 0, 0.55)),
+        url("images/rainy-weather.jpg");
+    background-position: center 15%;
+}
+
+.warm-slide {
+    background-color: #719dbd;
+    background-image:
+        linear-gradient(transparent, rgba(0, 0, 0, 0.55)),
+        url("images/warm-weather.jpg");
+    background-position: center top;
+}
+
+.carousel-caption {
+    bottom: 40px;
+}
+
+.carousel-caption h2 {
+    color: white;
+    font-size: clamp(24px, 4vw, 40px);
+}
+
+.carousel-caption p {
+    color: white;
+    font-size: 18px;
+}
+
+/* Meet WeatherWear */
+
+.about-section {
+    padding: 75px 0;
+}
+
+.about-section h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.about-image {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 2 / 3;
+    background-color: var(--light-blue);
+    background-image: url("images/about.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.about-section .btn {
+    margin-top: 10px;
+}
+
+/* Closing Section */
+
+.closing-section {
+    background-color: var(--ice-blue);
+    padding: 55px 20px;
+}
+
+.closing-section h2 {
+    margin-bottom: 15px;
+}
+
+.closing-section p {
+    max-width: 650px;
+    margin: auto;
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--navy);
+    color: white;
+    padding: 35px 20px;
+}
+
+footer h2 {
+    color: white;
+    font-size: 25px;
+}
+
+footer p {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+footer a {
+    color: var(--light-blue);
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 767px) {
+
+    .navbar-brand {
+        font-size: 24px;
+    }
+
+    .navbar .nav-link {
+        margin-left: 0;
+    }
+
+    .welcome-section {
+        padding: 40px 15px;
+    }
+
+    .slide-image {
+        height: 330px;
+    }
+
+    .carousel-caption {
+        bottom: 25px;
+    }
+
+    .carousel-caption p {
+        font-size: 14px;
+    }
+
+    .about-section {
+        padding: 40px 0;
+    }
+
+    .about-image {
+        min-height: 300px;
+    }
+
+    .about-section h2 {
+        font-size: 30px;
+    }
+
+    .weather-temperature {
+        font-size: 34px;
+    }
+
+    .weather-icon {
+        font-size: 38px;
+    }
+
+}
+/* Website Fonts */
+
+body {
+    font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.nav-link, .dropdown-item, .btn {
+    font-family: 'DM Sans', sans-serif;
+}
+/* Outfit Recommendations */
+
+.outfit-section {
+    padding: 50px 20px;
+}
+
+#temperatureTabs {
+    gap: 10px;
+    margin: 25px 0;
+}
+
+#temperatureTabs .nav-link {
+    background-color: #D9EAF6;
+    color: #203B59;
+    border-radius: 8px;
+    padding: 12px 25px;
+}
+
+#temperatureTabs .nav-link.active {
+    background-color: #203B59;
+    color: white;
+}
+
+#temperatureTabs .nav-link:hover {
+    background-color: #8EADC5;
+    color: #203B59;
+}
+/* Outfit Inspiration Photos */
+.outfit-photo {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Clothing Recommendations */
+.outfit-tips {
+    background-color: #D9EAF6;
+    color: #203B59;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.outfit-tips h4 {
+    margin-bottom: 20px;
+}
+
+.outfit-tips li {
+    margin-bottom: 10px;
+}
+/* Closet Organizer */
+.closet-section {
+    padding: 50px 20px;
+}
+
+.closet-section .row {
+    margin-top: 25px;
+}
+
+.closet-card {
+    width: 100%;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #D9EAF6;
+    color: #203B59;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.closet-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.closet-card-title {
+    display: block;
+    padding: 18px 5px;
+    margin: 0;
+    font-size: 1.3rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.closet-card:hover {
+    transform: translateY(-5px);
+    background-color: #203B59;
+    color: white;
+}
+/* Closet Pop-Up Windows */
+.modal-content {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background-color: #D9EAF6;
+    color: #203B59;
+}
+
+.modal-body {
+    padding: 25px;
+    color: #203B59;
+}
+
+.modal-body .form-check {
+    margin-bottom: 15px;
+}
+
+.modal-body .form-check-input:checked {
+    background-color: #203B59;
+    border-color: #203B59;
+}
+
+.modal-footer {
+    background-color: #D9EAF6;
+}
+/* Weekly Outfit Planner */
+.planner-section {
+    padding: 50px 20px;
+}
+
+.planner-section .row {
+    margin-top: 25px;
+}
+
+.planner-card {
+    background-color: #D9EAF6;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.planner-card h3 {
+    background-color: #203B59;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin: 0;
+}
+
+.planner-body {
+    padding: 25px;
+}
+
+.planner-body label {
+    display: block;
+    color: #203B59;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.planner-body .form-select,
+.planner-body .form-control {
+    margin-bottom: 20px;
+    border: 1px solid #8EADC5;
+    border-radius: 8px;
+}
+
+.planner-body textarea {
+    resize: vertical;
+}
+/* Packing Planner */
+.travel-section {
+    padding: 50px 20px;
+}
+
+.travel-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.travel-section h3 {
+    color: #203B59;
+    margin-bottom: 10px;
+}
+
+.packing-section {
+    padding: 50px 20px;
+    background-color: #F1F7FB;
+}
+
+.packing-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #D9EAF6;
+    color: #203B59;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.packing-card h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.packing-card .form-check {
+    margin-bottom: 15px;
+}
+
+.packing-card .form-check-input:checked {
+    background-color: #203B59;
+    border-color: #203B59;
+}
+/* Interior Page Introductions */
+.page-intro {
+    background-color: #C6DDEE;
+    color: #203B59;
+    padding: 40px 20px;
+    border-top: 4px solid #8EADC5;
+    border-bottom: 4px solid #8EADC5;
+}
+/* Homepage Welcome Section */
+.welcome-section {
+    background-color: #C6DDEE;
+    border-top: 4px solid #8EADC5;
+    border-bottom: 4px solid #8EADC5;
+}
+/* Navigation Logo */
+.navbar-logo {
+    height: 45px;
+    width: auto;
+    margin-right: 10px;
+    object-fit: contain;
+}
+/* Active Navigation Page */
+.dropdown-item.active {
+    background-color: #203B59;
+    color: #FFFFFF;
+}
+/* ADD YOUR CUSTOM CSS TO THIS FILE BELOW */

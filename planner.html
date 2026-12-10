@@ -1,0 +1,592 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A weather-based outfit planner designed for college students.">
+    <meta name="author" content="Ellie Fisher">
+
+    <title>WeatherWear | Weekly Outfit Planner</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!--
+    AI Use Disclosure:
+    Tool: ChatGPT
+    Purpose: Assisted with some HTML, CSS, Bootstrap components, weather widget, wording on my website.
+    Human Role: HTML, CSS, Boostrap componets, I selected the target audience, color scheme,features, navigation, and layout of my website. 
+    -->
+
+    <!-- LOAD BOOTSTRAP CSS - DO NOT DELETE -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-md navbar-dark" id="mainNav">
+        <div class="container">
+
+           <a class="navbar-brand d-flex align-items-center" href="index.html">
+    <img src="images/logo.png" alt="" class="navbar-logo">
+    WeatherWear
+</a>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" aria-current="page">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle"
+                            id="exploreDropdown"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Explore
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="outfits.html">Outfit Recommendations</a></li>
+                            <li><a class="dropdown-item" href="closet.html">Weather Closet</a></li>
+                            <li><a class="dropdown-item active" href="planner.html" aria-current="page">Weekly Planner</a></li>
+                            <li><a class="dropdown-item" href="travel.html">Packing Planner</a></li>        
+
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+          
+<!-- Live Weather Banner -->
+<div class="weather-banner">
+    <div class="container">
+
+        <!-- Weather widget provided by WeatherWidget.io -->
+        <a class="weatherwidget-io"
+            href="https://forecast7.com/en/38d45n78d87/harrisonburg/?unit=us"
+            data-label_1="HARRISONBURG"
+            data-label_2="WEATHER"
+            data-font="Times New Roman"
+            data-theme="original"
+            data-basecolor="#8EADC5"
+            data-accent="#D9EAF6"
+            data-textcolor="#203B59"
+            data-highcolor="#B83E46"
+            data-lowcolor="#0D233D">
+            HARRISONBURG WEATHER
+        </a>
+
+        <script>
+        !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+        </script>
+
+    </div>
+</div>
+
+<section class="page-intro">
+    <div class="container text-center">
+        <p class="eyebrow">PLAN AHEAD, STRESS LESS</p>
+        <h1>Weekly Outfit Planner</h1>
+        <p>Plan your outfits ahead of time and prepare for
+        whatever the week brings.</p>
+    </div>
+</section>
+
+<!-- Weekly Outfit Planner -->
+<section class="planner-section">
+    <div class="container">
+        <h2 class="text-center">Plan Your Week</h2>
+        <p class="text-center">
+            Choose your clothing for each day of the week.
+        </p>
+
+        <form>
+            <div class="row g-4">
+
+                <!-- Monday -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="planner-card">
+
+                        <h3>Monday</h3>
+
+                        <div class="planner-body">
+
+                            <label for="monday-top">Top</label>
+                            <select class="form-select" id="monday-top">
+                                <option value="">Choose a top</option>
+                                <option>T-shirt</option>
+                                <option>Long-sleeve shirt</option>
+                                <option>Tank top</option>
+                                <option>Sweater</option>
+                                <option>Sweatshirt</option>
+                                <option>Cardigan</option>
+                                <option>Button-down shirt</option>
+                            </select>
+
+                            <label for="monday-bottom">Bottom</label>
+                            <select class="form-select" id="monday-bottom">
+                                <option value="">Choose a bottom</option>
+                                <option>Jeans</option>
+                                <option>Trousers</option>
+                                <option>Shorts</option>
+                                <option>Sweatpants</option>
+                                <option>Leggings</option>
+                                <option>Skirt</option>
+                            </select>
+
+                            <label for="monday-outerwear">Outerwear</label>
+                            <select class="form-select" id="monday-outerwear">
+                                <option value="">Choose outerwear</option>
+                                <option>None</option>
+                                <option>Winter coat</option>
+                                <option>Puffer jacket</option>
+                                <option>Rain jacket</option>
+                                <option>Denim jacket</option>
+                                <option>Windbreaker</option>
+                                <option>Fleece jacket</option>
+                            </select>
+
+                            <label for="monday-shoes">Shoes</label>
+                            <select class="form-select" id="monday-shoes">
+                                <option value="">Choose shoes</option>
+                                <option>Sneakers</option>
+                                <option>Running shoes</option>
+                                <option>Winter boots</option>
+                                <option>Rain boots</option>
+                                <option>Sandals</option>
+                                <option>Dress shoes</option>
+                            </select>
+
+                            <label for="monday-notes">Notes</label>
+                            <textarea class="form-control"
+                                id="monday-notes" rows="3"
+                                placeholder="Class, gym, dinner plans..."></textarea>
+
+                        </div>
+                    </div>
+                </div>
+<!-- Tuesday -->
+<div class="col-md-6 col-lg-4">
+    <div class="planner-card">
+        <h3>Tuesday</h3>
+
+        <div class="planner-body">
+
+            <label for="tuesday-top">Top</label>
+            <select class="form-select" id="tuesday-top">
+                <option value="">Choose a top</option>
+                <option>T-shirt</option>
+                <option>Long-sleeve shirt</option>
+                <option>Tank top</option>
+                <option>Sweater</option>
+                <option>Sweatshirt</option>
+                <option>Cardigan</option>
+                <option>Button-down shirt</option>
+            </select>
+
+            <label for="tuesday-bottom">Bottom</label>
+            <select class="form-select" id="tuesday-bottom">
+                <option value="">Choose a bottom</option>
+                <option>Jeans</option>
+                <option>Trousers</option>
+                <option>Shorts</option>
+                <option>Sweatpants</option>
+                <option>Leggings</option>
+                <option>Skirt</option>
+            </select>
+
+            <label for="tuesday-outerwear">Outerwear</label>
+            <select class="form-select" id="tuesday-outerwear">
+                <option value="">Choose outerwear</option>
+                <option>None</option>
+                <option>Winter coat</option>
+                <option>Puffer jacket</option>
+                <option>Rain jacket</option>
+                <option>Denim jacket</option>
+                <option>Windbreaker</option>
+                <option>Fleece jacket</option>
+            </select>
+
+            <label for="tuesday-shoes">Shoes</label>
+            <select class="form-select" id="tuesday-shoes">
+                <option value="">Choose shoes</option>
+                <option>Sneakers</option>
+                <option>Running shoes</option>
+                <option>Winter boots</option>
+                <option>Rain boots</option>
+                <option>Sandals</option>
+                <option>Dress shoes</option>
+            </select>
+
+            <label for="tuesday-notes">Notes</label>
+            <textarea class="form-control"
+                id="tuesday-notes" rows="3"
+                placeholder="Class, gym, dinner plans..."></textarea>
+
+        </div>
+    </div>
+</div>
+
+<!-- Wednesday -->
+<div class="col-md-6 col-lg-4">
+    <div class="planner-card">
+        <h3>Wednesday</h3>
+
+        <div class="planner-body">
+
+            <label for="wednesday-top">Top</label>
+            <select class="form-select" id="wednesday-top">
+                <option value="">Choose a top</option>
+                <option>T-shirt</option>
+                <option>Long-sleeve shirt</option>
+                <option>Tank top</option>
+                <option>Sweater</option>
+                <option>Sweatshirt</option>
+                <option>Cardigan</option>
+                <option>Button-down shirt</option>
+            </select>
+
+            <label for="wednesday-bottom">Bottom</label>
+            <select class="form-select" id="wednesday-bottom">
+                <option value="">Choose a bottom</option>
+                <option>Jeans</option>
+                <option>Trousers</option>
+                <option>Shorts</option>
+                <option>Sweatpants</option>
+                <option>Leggings</option>
+                <option>Skirt</option>
+            </select>
+
+            <label for="wednesday-outerwear">Outerwear</label>
+            <select class="form-select" id="wednesday-outerwear">
+                <option value="">Choose outerwear</option>
+                <option>None</option>
+                <option>Winter coat</option>
+                <option>Puffer jacket</option>
+                <option>Rain jacket</option>
+                <option>Denim jacket</option>
+                <option>Windbreaker</option>
+                <option>Fleece jacket</option>
+            </select>
+
+            <label for="wednesday-shoes">Shoes</label>
+            <select class="form-select" id="wednesday-shoes">
+                <option value="">Choose shoes</option>
+                <option>Sneakers</option>
+                <option>Running shoes</option>
+                <option>Winter boots</option>
+                <option>Rain boots</option>
+                <option>Sandals</option>
+                <option>Dress shoes</option>
+            </select>
+
+            <label for="wednesday-notes">Notes</label>
+            <textarea class="form-control"
+                id="wednesday-notes" rows="3"
+                placeholder="Class, gym, dinner plans..."></textarea>
+
+        </div>
+    </div>
+</div>
+
+<!-- Thursday -->
+<div class="col-md-6 col-lg-4">
+    <div class="planner-card">
+        <h3>Thursday</h3>
+
+        <div class="planner-body">
+
+            <label for="thursday-top">Top</label>
+            <select class="form-select" id="thursday-top">
+                <option value="">Choose a top</option>
+                <option>T-shirt</option>
+                <option>Long-sleeve shirt</option>
+                <option>Tank top</option>
+                <option>Sweater</option>
+                <option>Sweatshirt</option>
+                <option>Cardigan</option>
+                <option>Button-down shirt</option>
+            </select>
+
+            <label for="thursday-bottom">Bottom</label>
+            <select class="form-select" id="thursday-bottom">
+                <option value="">Choose a bottom</option>
+                <option>Jeans</option>
+                <option>Trousers</option>
+                <option>Shorts</option>
+                <option>Sweatpants</option>
+                <option>Leggings</option>
+                <option>Skirt</option>
+            </select>
+
+            <label for="thursday-outerwear">Outerwear</label>
+            <select class="form-select" id="thursday-outerwear">
+                <option value="">Choose outerwear</option>
+                <option>None</option>
+                <option>Winter coat</option>
+                <option>Puffer jacket</option>
+                <option>Rain jacket</option>
+                <option>Denim jacket</option>
+                <option>Windbreaker</option>
+                <option>Fleece jacket</option>
+            </select>
+
+            <label for="thursday-shoes">Shoes</label>
+            <select class="form-select" id="thursday-shoes">
+                <option value="">Choose shoes</option>
+                <option>Sneakers</option>
+                <option>Running shoes</option>
+                <option>Winter boots</option>
+                <option>Rain boots</option>
+                <option>Sandals</option>
+                <option>Dress shoes</option>
+            </select>
+
+            <label for="thursday-notes">Notes</label>
+            <textarea class="form-control"
+                id="thursday-notes" rows="3"
+                placeholder="Class, gym, dinner plans..."></textarea>
+
+        </div>
+    </div>
+</div>
+
+<!-- Friday -->
+<div class="col-md-6 col-lg-4">
+    <div class="planner-card">
+        <h3>Friday</h3>
+
+        <div class="planner-body">
+
+            <label for="friday-top">Top</label>
+            <select class="form-select" id="friday-top">
+                <option value="">Choose a top</option>
+                <option>T-shirt</option>
+                <option>Long-sleeve shirt</option>
+                <option>Tank top</option>
+                <option>Sweater</option>
+                <option>Sweatshirt</option>
+                <option>Cardigan</option>
+                <option>Button-down shirt</option>
+            </select>
+
+            <label for="friday-bottom">Bottom</label>
+            <select class="form-select" id="friday-bottom">
+                <option value="">Choose a bottom</option>
+                <option>Jeans</option>
+                <option>Trousers</option>
+                <option>Shorts</option>
+                <option>Sweatpants</option>
+                <option>Leggings</option>
+                <option>Skirt</option>
+            </select>
+
+            <label for="friday-outerwear">Outerwear</label>
+            <select class="form-select" id="friday-outerwear">
+                <option value="">Choose outerwear</option>
+                <option>None</option>
+                <option>Winter coat</option>
+                <option>Puffer jacket</option>
+                <option>Rain jacket</option>
+                <option>Denim jacket</option>
+                <option>Windbreaker</option>
+                <option>Fleece jacket</option>
+            </select>
+
+            <label for="friday-shoes">Shoes</label>
+            <select class="form-select" id="friday-shoes">
+                <option value="">Choose shoes</option>
+                <option>Sneakers</option>
+                <option>Running shoes</option>
+                <option>Winter boots</option>
+                <option>Rain boots</option>
+                <option>Sandals</option>
+                <option>Dress shoes</option>
+            </select>
+
+            <label for="friday-notes">Notes</label>
+            <textarea class="form-control"
+                id="friday-notes" rows="3"
+                placeholder="Class, gym, dinner plans..."></textarea>
+
+        </div>
+    </div>
+</div>
+
+<!-- Saturday -->
+<div class="col-md-6 col-lg-4">
+    <div class="planner-card">
+        <h3>Saturday</h3>
+
+        <div class="planner-body">
+
+            <label for="saturday-top">Top</label>
+            <select class="form-select" id="saturday-top">
+                <option value="">Choose a top</option>
+                <option>T-shirt</option>
+                <option>Long-sleeve shirt</option>
+                <option>Tank top</option>
+                <option>Sweater</option>
+                <option>Sweatshirt</option>
+                <option>Cardigan</option>
+                <option>Button-down shirt</option>
+            </select>
+
+            <label for="saturday-bottom">Bottom</label>
+            <select class="form-select" id="saturday-bottom">
+                <option value="">Choose a bottom</option>
+                <option>Jeans</option>
+                <option>Trousers</option>
+                <option>Shorts</option>
+                <option>Sweatpants</option>
+                <option>Leggings</option>
+                <option>Skirt</option>
+            </select>
+
+            <label for="saturday-outerwear">Outerwear</label>
+            <select class="form-select" id="saturday-outerwear">
+                <option value="">Choose outerwear</option>
+                <option>None</option>
+                <option>Winter coat</option>
+                <option>Puffer jacket</option>
+                <option>Rain jacket</option>
+                <option>Denim jacket</option>
+                <option>Windbreaker</option>
+                <option>Fleece jacket</option>
+            </select>
+
+            <label for="saturday-shoes">Shoes</label>
+            <select class="form-select" id="saturday-shoes">
+                <option value="">Choose shoes</option>
+                <option>Sneakers</option>
+                <option>Running shoes</option>
+                <option>Winter boots</option>
+                <option>Rain boots</option>
+                <option>Sandals</option>
+                <option>Dress shoes</option>
+            </select>
+
+            <label for="saturday-notes">Notes</label>
+            <textarea class="form-control"
+                id="saturday-notes" rows="3"
+                placeholder="Game day, brunch, weekend plans..."></textarea>
+
+        </div>
+    </div>
+</div>
+
+<!-- Sunday -->
+<div class="col-md-6 col-lg-4 mx-auto">
+    <div class="planner-card">
+        <h3>Sunday</h3>
+
+        <div class="planner-body">
+
+            <label for="sunday-top">Top</label>
+            <select class="form-select" id="sunday-top">
+                <option value="">Choose a top</option>
+                <option>T-shirt</option>
+                <option>Long-sleeve shirt</option>
+                <option>Tank top</option>
+                <option>Sweater</option>
+                <option>Sweatshirt</option>
+                <option>Cardigan</option>
+                <option>Button-down shirt</option>
+            </select>
+
+            <label for="sunday-bottom">Bottom</label>
+            <select class="form-select" id="sunday-bottom">
+                <option value="">Choose a bottom</option>
+                <option>Jeans</option>
+                <option>Trousers</option>
+                <option>Shorts</option>
+                <option>Sweatpants</option>
+                <option>Leggings</option>
+                <option>Skirt</option>
+            </select>
+
+            <label for="sunday-outerwear">Outerwear</label>
+            <select class="form-select" id="sunday-outerwear">
+                <option value="">Choose outerwear</option>
+                <option>None</option>
+                <option>Winter coat</option>
+                <option>Puffer jacket</option>
+                <option>Rain jacket</option>
+                <option>Denim jacket</option>
+                <option>Windbreaker</option>
+                <option>Fleece jacket</option>
+            </select>
+
+            <label for="sunday-shoes">Shoes</label>
+            <select class="form-select" id="sunday-shoes">
+                <option value="">Choose shoes</option>
+                <option>Sneakers</option>
+                <option>Running shoes</option>
+                <option>Winter boots</option>
+                <option>Rain boots</option>
+                <option>Sandals</option>
+                <option>Dress shoes</option>
+            </select>
+
+            <label for="sunday-notes">Notes</label>
+            <textarea class="form-control"
+                id="sunday-notes" rows="3"
+                placeholder="Studying, errands, relaxing..."></textarea>
+
+        </div> <!-- end of Sunday planner -->
+    </div> <!-- end of Sunday card -->
+</div> <!-- end of Sunday column -->
+           
+            </div>
+            
+            <div class="text-center mt-4">
+    <button type="reset" class="btn btn-weather">
+        Reset Weekly Planner
+    </button>
+</div>
+
+        </form>
+    </div>
+</section>
+</main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <h2>WeatherWear</h2>
+            <p>Your weather. Your wardrobe. Your day.</p>
+            <p>&copy; 2026 Ellie Fisher</p>
+            <p>
+                Weather forecast provided by
+            <a href="https://weatherwidget.io/" target="_blank" rel="noopener">
+            WeatherWidget.io
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOAD BOOTSTRAP JAVASCRIPT - DO NOT DELETE -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A weather-based outfit planner designed for college students.">
+    <meta name="author" content="Ellie Fisher">
+
+<title>WeatherWear | Packing Planner</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!--
+    AI Use Disclosure:
+    Tool: ChatGPT
+    Purpose: Assisted with some HTML, CSS, Bootstrap components, weather widget, wording on my website.
+    Human Role: HTML, CSS, Boostrap componets, I selected the target audience, color scheme,features, navigation, and layout of my website. 
+    -->
+
+    <!-- LOAD BOOTSTRAP CSS - DO NOT DELETE -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-md navbar-dark" id="mainNav">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+    <img src="images/logo.png" alt="" class="navbar-logo">
+    WeatherWear
+</a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" aria-current="page">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle"
+                            id="exploreDropdown"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Explore
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="outfits.html">Outfit Recommendations</a></li>
+                            <li><a class="dropdown-item" href="closet.html">Weather Closet</a></li>
+                            <li><a class="dropdown-item" href="planner.html">Weekly Planner</a></li>
+                             <li><a class="dropdown-item active" href="travel.html" aria-current="page">Packing Planner</a></li>
+
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+          
+<!-- Live Weather Banner -->
+<div class="weather-banner">
+    <div class="container">
+
+        <!-- Weather widget provided by WeatherWidget.io -->
+        <a class="weatherwidget-io"
+            href="https://forecast7.com/en/38d45n78d87/harrisonburg/?unit=us"
+            data-label_1="HARRISONBURG"
+            data-label_2="WEATHER"
+            data-font="Times New Roman"
+            data-theme="original"
+            data-basecolor="#8EADC5"
+            data-accent="#D9EAF6"
+            data-textcolor="#203B59"
+            data-highcolor="#B83E46"
+            data-lowcolor="#0D233D">
+            HARRISONBURG WEATHER
+        </a>
+
+        <script>
+        !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
+        </script>
+
+    </div>
+</div>
+
+<!-- Packing Planner Introduction -->
+<section class="page-intro">
+    <div class="container text-center">
+        <p class="eyebrow">PACK QUICK, EXPLORE LONGER</p>
+        <h1>Packing Planner</h1>
+        <p>Wherever you're planning to go, let WeatherWear help you pack.</p>
+    </div>
+</section>
+
+<!-- Travel Destinations -->
+<section class="travel-section">
+    <div class="container text-center">
+
+        <h2>Where Are You Headed?</h2>
+        <p>Pack the essentials and never forget anything at home.</p>
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-md-4">
+                <img src="images/travel-warm.jpg"
+                    class="travel-photo" alt="Warm weather vacation">
+                <h3>Warm Weather</h3>
+            </div>
+
+            <div class="col-md-4">
+                <img src="images/travel-cold.jpg"
+                    class="travel-photo" alt="Cold weather vacation">
+                <h3>Cold Weather</h3>
+            </div>
+
+            <div class="col-md-4">
+                <img src="images/travel-weekend.jpg"
+                    class="travel-photo" alt="Weekend travel">
+                <h3>Weekend Getaway</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Packing Checklist -->
+<section class="packing-section">
+    <div class="container">
+
+        <h2 class="text-center">Your Packing Checklist</h2>
+        <p class="text-center">
+            Select your trip type and check off each item as you pack.
+        </p>
+
+        <!-- Packing Tabs -->
+        <ul class="nav nav-pills justify-content-center flex-wrap mb-4"
+            role="tablist">
+
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active"
+                    id="travel-warm-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#travel-warm"
+                    type="button" role="tab"
+                    aria-controls="travel-warm"
+                    aria-selected="true">
+                    Warm Weather
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button class="nav-link"
+                    id="travel-cold-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#travel-cold"
+                    type="button" role="tab"
+                    aria-controls="travel-cold"
+                    aria-selected="false">
+                    Cold Weather
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button class="nav-link"
+                    id="travel-weekend-tab"
+                    data-bs-toggle="pill"
+                    data-bs-target="#travel-weekend"
+                    type="button" role="tab"
+                    aria-controls="travel-weekend"
+                    aria-selected="false">
+                    Weekend Getaway
+                </button>
+            </li>
+
+        </ul>
+
+        <form>
+            <div class="tab-content">
+
+                <!-- Warm Weather Checklist -->
+                <div class="tab-pane fade show active"
+                    id="travel-warm" role="tabpanel"
+                    aria-labelledby="travel-warm-tab">
+
+                    <div class="packing-card">
+
+                        <h3>Warm Weather Essentials</h3>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-tops">
+                            <label class="form-check-label" for="warm-tops">Lightweight tops</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-shorts">
+                            <label class="form-check-label" for="warm-shorts">Shorts</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-swim">
+                            <label class="form-check-label" for="warm-swim">Swimsuit</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-sandals">
+                            <label class="form-check-label" for="warm-sandals">Sandals</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-sunscreen">
+                            <label class="form-check-label" for="warm-sunscreen">Sunscreen</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-sunglasses">
+                            <label class="form-check-label" for="warm-sunglasses">Sunglasses</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-hat">
+                            <label class="form-check-label" for="warm-hat">Sun hat</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="warm-jacket">
+                            <label class="form-check-label" for="warm-jacket">Light jacket</label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Cold Weather Checklist -->
+                <div class="tab-pane fade"
+                    id="travel-cold" role="tabpanel"
+                    aria-labelledby="travel-cold-tab">
+
+                    <div class="packing-card">
+
+                        <h3>Cold Weather Essentials</h3>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-sweaters">
+                            <label class="form-check-label" for="cold-sweaters">Sweaters</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-coat">
+                            <label class="form-check-label" for="cold-coat">Winter coat</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-thermal">
+                            <label class="form-check-label" for="cold-thermal">Thermal layers</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-boots">
+                            <label class="form-check-label" for="cold-boots">Winter boots</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-gloves">
+                            <label class="form-check-label" for="cold-gloves">Gloves</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-socks">
+                            <label class="form-check-label" for="cold-socks">Warm socks</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-scarf">
+                            <label class="form-check-label" for="cold-scarf">Scarf</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="cold-hat">
+                            <label class="form-check-label" for="cold-hat">Beanie</label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Weekend Getaway Checklist -->
+                <div class="tab-pane fade"
+                    id="travel-weekend" role="tabpanel"
+                    aria-labelledby="travel-weekend-tab">
+
+                    <div class="packing-card">
+
+                        <h3>Weekend Getaway Essentials</h3>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-outfits">
+                            <label class="form-check-label" for="weekend-outfits">Two everyday outfits</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-pajamas">
+                            <label class="form-check-label" for="weekend-pajamas">Pajamas</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-underwear">
+                            <label class="form-check-label" for="weekend-underwear">Extra underwear and socks</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-shoes">
+                            <label class="form-check-label" for="weekend-shoes">Comfortable shoes</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-jacket">
+                            <label class="form-check-label" for="weekend-jacket">Weather-appropriate jacket</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-toiletries">
+                            <label class="form-check-label" for="weekend-toiletries">Toiletries</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-charger">
+                            <label class="form-check-label" for="weekend-charger">Phone charger</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="weekend-dressy">
+                            <label class="form-check-label" for="weekend-dressy">Dressier outfit</label>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Reset Button -->
+            <div class="text-center mt-4">
+                <button type="reset" class="btn btn-weather">
+                    Reset Packing Checklist
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>
+       
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <h2>WeatherWear</h2>
+            <p>Your weather. Your wardrobe. Your day.</p>
+            <p>&copy; 2026 Ellie Fisher</p>
+            <p>
+                Weather forecast provided by
+            <a href="https://weatherwidget.io/" target="_blank" rel="noopener">
+            WeatherWidget.io
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOAD BOOTSTRAP JAVASCRIPT - DO NOT DELETE -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
